@@ -1,0 +1,9 @@
+﻿# Clés privées RSA (ne jamais publier)
+**/private.pem
+**/*.pem
+
+# Build Maven et configuration IDE
+**/target/
+**/.idea/
+*.iml
+*.log
