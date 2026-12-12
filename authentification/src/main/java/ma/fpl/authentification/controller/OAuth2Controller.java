@@ -15,6 +15,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -56,6 +57,11 @@ public class OAuth2Controller {
             return tokens.generate(user);
 
         } catch (AuthenticationException ex) {
+
+            System.out.println("========== LOGIN ERROR ==========");
+            System.out.println("Exception : " + ex.getClass().getName());
+            System.out.println("Message   : " + ex.getMessage());
+            System.out.println("=================================");
 
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,

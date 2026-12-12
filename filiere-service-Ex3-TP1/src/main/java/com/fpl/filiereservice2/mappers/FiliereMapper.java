@@ -1,20 +1,36 @@
 package com.fpl.filiereservice2.mappers;
-
 import com.fpl.filiereservice2.dto.FiliereRequestDto;
 import com.fpl.filiereservice2.dto.FiliereResponseDto;
 import com.fpl.filiereservice2.entities.Filiere;
+
 import org.springframework.stereotype.Component;
 
 @Component
 public class FiliereMapper {
-    public Filiere ToEntity(FiliereRequestDto dto){
+
+    public Filiere toEntity(FiliereRequestDto dto) {
+
         Filiere entity = new Filiere();
-        entity.setCode(dto.code());
-        entity.setLibelle(dto.libelle());
+
+        updateEntity(entity, dto);
+
         return entity;
     }
 
-    public FiliereResponseDto ToDto(Filiere filiere){
-        return new FiliereResponseDto(filiere.getId(), filiere.getCode(), filiere.getLibelle());
+    public void updateEntity(
+            Filiere entity,
+            FiliereRequestDto dto
+    ) {
+        entity.setCode(dto.code());
+        entity.setLibelle(dto.libelle());
+    }
+
+    public FiliereResponseDto toDto(Filiere entity) {
+
+        return new FiliereResponseDto(
+                entity.getId(),
+                entity.getCode(),
+                entity.getLibelle()
+        );
     }
 }

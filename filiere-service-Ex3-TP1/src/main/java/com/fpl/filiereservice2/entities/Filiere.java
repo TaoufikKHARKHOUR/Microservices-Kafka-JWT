@@ -1,25 +1,24 @@
 package com.fpl.filiereservice2.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.core.Nullness;
-import org.springframework.stereotype.Component;
 
+@Entity
+@Table(name = "filieres")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Entity
 public class Filiere {
+
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
+
+    @Column(nullable = false, unique = true)
     private String code;
+
     @Column(nullable = false)
     private String libelle;
-
 }

@@ -9,5 +9,7 @@ import java.util.List;
 @Repository
 public interface FiliereRepository extends JpaRepository<Filiere, Long> {
 
-    List<Filiere> id(Long id);
+    boolean existsByCode(String code);
+
+    boolean existsByCodeAndIdNot(String code, Long id);
 }
