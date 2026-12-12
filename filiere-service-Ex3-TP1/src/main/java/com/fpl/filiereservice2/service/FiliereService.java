@@ -22,9 +22,9 @@ public class FiliereService {
     }
 
     public ResponseFiliereDto CreateFiliere(RequestFiliereDto requestFiliereDto) {
-        Filiere filiere = filiereMapper.ToEntity(requestFiliereDto);
+        Filiere filiere = filiereMapper.toEntity(requestFiliereDto);
         Filiere filiereSaved = filiereRepository.save(filiere);
-        return filiereMapper.ToDto(filiereSaved);
+        return filiereMapper.toDto(filiereSaved);
     }
     private Filiere getById(Long id){
         return filiereRepository.findById(id).orElseThrow(()->
@@ -34,11 +34,11 @@ public class FiliereService {
     }
     public ResponseFiliereDto UpdateFiliere(Long id, RequestFiliereDto requestFiliereDto){
         Filiere filiere = getById(id);
-        Filiere filiereEntity = filiereMapper.ToEntity(requestFiliereDto);
+        Filiere filiereEntity = filiereMapper.toEntity(requestFiliereDto);
         filiere.setCode(filiereEntity.getCode());
         filiere.setLibelle(filiereEntity.getLibelle());
         Filiere filiereSaved = filiereRepository.save(filiere);
-        return filiereMapper.ToDto(filiereSaved);
+        return filiereMapper.toDto(filiereSaved);
 
     }
 
@@ -49,11 +49,11 @@ public class FiliereService {
 
     public ResponseFiliereDto FindById(Long id) {
         Filiere filiere = getById(id);
-        return filiereMapper.ToDto(filiere);
+        return filiereMapper.toDto(filiere);
     }
 
     public List<ResponseFiliereDto> GetAll() {
-        return filiereRepository.findAll().stream().map(filiereMapper::ToDto).toList();
+        return filiereRepository.findAll().stream().map(filiereMapper::toDto).toList();
     }
 }
 
