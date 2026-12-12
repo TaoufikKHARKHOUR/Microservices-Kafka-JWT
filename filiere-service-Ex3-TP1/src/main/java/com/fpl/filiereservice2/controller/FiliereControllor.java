@@ -21,27 +21,27 @@ public class FiliereControllor {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseFiliereDto create(@Valid @RequestBody RequestFiliereDto dto){
-        return filiereservice.CreateFiliere(dto);
+        return filiereservice.create(dto);
     }
 
     @PutMapping("/{id}")
     public ResponseFiliereDto update(@PathVariable Long id, @Valid @RequestBody RequestFiliereDto dto){
-        return filiereservice.UpdateFiliere(id, dto);
+        return filiereservice.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id){
-        filiereservice.deleteFiliere(id);
+        filiereservice.delete(id);
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public ResponseFiliereDto getById(@PathVariable long id) {
-        return filiereservice.FindById(id);
+        return filiereservice.byId(id);
     }
 
     @GetMapping
     public List<ResponseFiliereDto> getAll(){
-        return filiereservice.GetAll();
+        return filiereservice.all();
     }
 }
