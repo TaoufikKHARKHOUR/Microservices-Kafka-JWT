@@ -37,16 +37,12 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 
 @Configuration
 @EnableWebSecurity
-@EnableConfigurationProperties(RsaKeys.class)
+
 public class SecurityConfig {
 
     private static final String ISSUER = "http://localhost:9000";
 
-    private final RsaKeys rsaKeys;
 
-    public SecurityConfig(RsaKeys rsaKeys) {
-        this.rsaKeys = rsaKeys;
-    }
 
     // 1. Configuration des routes et de la sécurité HTTP
     @Bean
@@ -118,14 +114,7 @@ public class SecurityConfig {
     }
 
     // 5. Bean RSA partagé par JwtEncoder et JwkController
-    @Bean
-    public RSAKey rsaKey() {
 
-        return new RSAKey.Builder(rsaKeys.publicKey())
-                .privateKey(rsaKeys.privateKey())
-                .keyID("faculte-key-1")
-                .build();
-    }
 
     // 6. Signature des tokens JWT avec la clé privée
     @Bean
@@ -138,18 +127,6 @@ public class SecurityConfig {
     }
 
     // 7. Vérification de la signature et de l'émetteur
-    @Bean
-    public JwtDecoder jwtDecoder() {
 
-        NimbusJwtDecoder decoder =
-                NimbusJwtDecoder
-                        .withPublicKey(rsaKeys.publicKey())
-                        .build();
 
-        decoder.setJwtValidator(
-                JwtValidators.createDefaultWithIssuer(ISSUER)
-        );
-
-        return decoder;
-    }
 }
