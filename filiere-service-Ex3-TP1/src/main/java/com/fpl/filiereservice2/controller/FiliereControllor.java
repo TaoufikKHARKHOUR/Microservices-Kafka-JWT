@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/filiere")
+@RequestMapping("/api/filieres")
 public class FiliereControllor {
     private FiliereService filiereservice;
 
@@ -30,6 +30,7 @@ public class FiliereControllor {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id){
         filiereservice.delete(id);
     }
