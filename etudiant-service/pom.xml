@@ -84,10 +84,7 @@
 
         <!-- REST Client : temporairement conservé
              jusqu'à la suppression de FiliereClient pendant D6 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-restclient</artifactId>
-        </dependency>
+
 
         <!-- Tests JPA -->
         <dependency>

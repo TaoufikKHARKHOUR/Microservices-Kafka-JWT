@@ -52,6 +52,6 @@ public class EtudiantController {
     @GetMapping
     public List<ResponseEtudiantDto> afficherToutes() {
 
-        return etudiantService.afficherTous();
+        return etudiantService.afficherToutes();
     }
 }
