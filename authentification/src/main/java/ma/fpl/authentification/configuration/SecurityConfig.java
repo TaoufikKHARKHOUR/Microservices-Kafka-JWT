@@ -1,12 +1,6 @@
+
 package ma.fpl.authentification.configuration;
 
-import com.nimbusds.jose.jwk.JWKSet;
-import com.nimbusds.jose.jwk.RSAKey;
-import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
-import com.nimbusds.jose.jwk.source.JWKSource;
-import com.nimbusds.jose.proc.SecurityContext;
-
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -28,21 +22,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.JwtValidators;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
-
-
 @Configuration
 @EnableWebSecurity
-
 public class SecurityConfig {
-
-    private static final String ISSUER = "http://localhost:9000";
-
-
 
     // 1. Configuration des routes et de la sécurité HTTP
     @Bean
@@ -112,21 +94,4 @@ public class SecurityConfig {
 
         return new ProviderManager(provider);
     }
-
-    // 5. Bean RSA partagé par JwtEncoder et JwkController
-
-
-    // 6. Signature des tokens JWT avec la clé privée
-    @Bean
-    public JwtEncoder jwtEncoder(RSAKey rsaKey) {
-
-        JWKSource<SecurityContext> jwkSource =
-                new ImmutableJWKSet<>(new JWKSet(rsaKey));
-
-        return new NimbusJwtEncoder(jwkSource);
-    }
-
-    // 7. Vérification de la signature et de l'émetteur
-
-
 }
