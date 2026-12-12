@@ -1,0 +1,26 @@
+
+package ma.fpl.etudiantservice.entities;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "filieres_snapshot")
+@Getter
+@Setter
+@NoArgsConstructor
+public class FiliereSnapshot {
+
+    @Id
+    private Long id;
+
+    private String code;
+
+    private String libelle;
+
+    private boolean active;
+}

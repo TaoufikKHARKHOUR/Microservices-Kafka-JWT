@@ -1,15 +1,15 @@
+
 package ma.fpl.etudiantservice.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
+@Table(name = "etudiants")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class Etudiant {
 
@@ -23,9 +23,11 @@ public class Etudiant {
     @Column(nullable = false)
     private String prenom;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String cne;
 
+    // Identifiant de la filière provenant du service Filière
+    // Pas de relation JPA avec une autre base de données
     @Column(nullable = false)
     private Long filiereId;
 }
