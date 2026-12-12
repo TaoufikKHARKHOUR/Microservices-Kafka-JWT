@@ -1,11 +1,10 @@
 package com.fpl.filiereservice2.service;
 
-import com.fpl.filiereservice2.dto.FiliereRequestDto;
-import com.fpl.filiereservice2.dto.FiliereResponseDto;
-import com.fpl.filiereservice2.entities.Filiere;
+import com.fpl.filiereservice2.dto.RequestFiliereDto;
+import com.fpl.filiereservice2.dto.ResponseFiliereDto;
+import com.fpl.filiereservice2.entity.Filiere;
 import com.fpl.filiereservice2.mappers.FiliereMapper;
 import com.fpl.filiereservice2.repository.FiliereRepository;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,8 +21,8 @@ public class FiliereService {
         this.filiereMapper = filiereMapper;
     }
 
-    public FiliereResponseDto CreateFiliere(FiliereRequestDto filiereRequestDto) {
-        Filiere filiere = filiereMapper.ToEntity(filiereRequestDto);
+    public ResponseFiliereDto CreateFiliere(RequestFiliereDto requestFiliereDto) {
+        Filiere filiere = filiereMapper.ToEntity(requestFiliereDto);
         Filiere filiereSaved = filiereRepository.save(filiere);
         return filiereMapper.ToDto(filiereSaved);
     }
@@ -33,9 +32,9 @@ public class FiliereService {
         );
 
     }
-    public FiliereResponseDto UpdateFiliere(Long id, FiliereRequestDto filiereRequestDto){
+    public ResponseFiliereDto UpdateFiliere(Long id, RequestFiliereDto requestFiliereDto){
         Filiere filiere = getById(id);
-        Filiere filiereEntity = filiereMapper.ToEntity(filiereRequestDto);
+        Filiere filiereEntity = filiereMapper.ToEntity(requestFiliereDto);
         filiere.setCode(filiereEntity.getCode());
         filiere.setLibelle(filiereEntity.getLibelle());
         Filiere filiereSaved = filiereRepository.save(filiere);
@@ -48,12 +47,12 @@ public class FiliereService {
         filiereRepository.delete(filiere);
     }
 
-    public FiliereResponseDto FindById(Long id) {
+    public ResponseFiliereDto FindById(Long id) {
         Filiere filiere = getById(id);
         return filiereMapper.ToDto(filiere);
     }
 
-    public List<FiliereResponseDto> GetAll() {
+    public List<ResponseFiliereDto> GetAll() {
         return filiereRepository.findAll().stream().map(filiereMapper::ToDto).toList();
     }
 }

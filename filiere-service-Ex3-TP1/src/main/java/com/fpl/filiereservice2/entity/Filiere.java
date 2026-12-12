@@ -1,4 +1,4 @@
-package com.fpl.filiereservice2.entities;
+package com.fpl.filiereservice2.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

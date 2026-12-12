@@ -1,7 +1,7 @@
 package com.fpl.filiereservice2.controller;
 
-import com.fpl.filiereservice2.dto.FiliereRequestDto;
-import com.fpl.filiereservice2.dto.FiliereResponseDto;
+import com.fpl.filiereservice2.dto.RequestFiliereDto;
+import com.fpl.filiereservice2.dto.ResponseFiliereDto;
 import com.fpl.filiereservice2.service.FiliereService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -20,12 +20,12 @@ public class FiliereControllor {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FiliereResponseDto create(@Valid @RequestBody FiliereRequestDto dto){
+    public ResponseFiliereDto create(@Valid @RequestBody RequestFiliereDto dto){
         return filiereservice.CreateFiliere(dto);
     }
 
     @PutMapping("/{id}")
-    public FiliereResponseDto update(@PathVariable Long id, @Valid @RequestBody FiliereRequestDto dto){
+    public ResponseFiliereDto update(@PathVariable Long id, @Valid @RequestBody RequestFiliereDto dto){
         return filiereservice.UpdateFiliere(id, dto);
     }
 
@@ -36,12 +36,12 @@ public class FiliereControllor {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public FiliereResponseDto getById(@PathVariable long id) {
+    public ResponseFiliereDto getById(@PathVariable long id) {
         return filiereservice.FindById(id);
     }
 
     @GetMapping
-    public List<FiliereResponseDto> getAll(){
+    public List<ResponseFiliereDto> getAll(){
         return filiereservice.GetAll();
     }
 }
